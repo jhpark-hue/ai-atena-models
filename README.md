@@ -25,3 +25,15 @@
 생성 모델은 같은 프로젝트 평가 문항 8건을 사용했습니다. 일부 구형 모델의 원본 학습 명세가 확인되지 않아 모든 모델에서 해당 문항의 미학습 여부를 확인하기는 어렵습니다.
 
 **Built with Qwen.** 민원 답변 모델은 공공 질의·답변으로 추가 학습하고 GGUF Q4_K_M으로 변환했습니다. Qwen Research License가 적용되는 비상업적 연구·평가용이며, 답변 초안은 담당자 검토를 거칩니다.
+
+
+## 공개 자료 학습판 · 2026-12-12
+
+기존 Recovery 및 grounded-r2는 학습 원천 자료의 외부 배포 권한이 확인되지 않아 가중치 공개를 보류했습니다. 아래 두 모델은 PostgreSQL 17 공개 문서를 기반으로 새로 학습했습니다.
+
+| 모델 | 같은 미학습 사례의 재평가 | 다운로드 |
+| --- | --- | --- |
+| ai-atena-embedding-384-public-261212 | 질의 100건·문서 400건. Recall@1 95%, Recall@5 100%, MRR 0.96617. 기존 Recovery는 95%, 100%, 0.96917. | [F16 GGUF](https://github.com/jhpark-hue/ai-atena-models/releases/tag/embedding-public-2026.12.12) |
+| ai-atena-project-public-3b-261212 | 프로젝트 문항 8건의 Q8_0 동시 대조 평가. 신규와 기존 모두 초안 12/24, 채팅 13/16, 상태·근거 ID 4/4. | [LoRA 어댑터와 병합 스크립트](https://github.com/jhpark-hue/ai-atena-models/releases/tag/project-public-2026.12.12) |
+
+3B 연구판은 Built with Qwen이며 비상업적 연구·평가용입니다. 생성 모델 수치는 위 표의 과거 실행과 구분되는 이번 동시 대조 평가 결과입니다.
